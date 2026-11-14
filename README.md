@@ -139,21 +139,19 @@ The full guide, step by step (database, server, page, the Rector's login, email 
 
 **Prerequisites:** Node.js 22 (see `.nvmrc`) and PostgreSQL 17. Once, as a PostgreSQL admin, create a login role `evlos` with a password and no superuser rights, and two databases owned by it: `evlos` for development and `evlos_test` for tests (every test run wipes it).
 
+**Run it in five commands:**
+
 ```bash
 git clone https://github.com/dhrumil92/EVLOS.git && cd EVLOS
 npm install
 cp .env.example .env        # put the evlos password into both database URLs
 npm run db:setup            # create the tables in evlos and evlos_test
-npm test
+npm run dev                 # the server: the Device, the page API and the Public Live View
 ```
 
-Then start the app in two terminals and open http://localhost:5173:
+The page is served by a second process. In another terminal run `npm run dev:web` and open http://localhost:5173.
 
-```bash
-npm run rector:create -- you@example.com   # once: the Rector's login (asks for a password)
-npm run dev                                # terminal 1: the server for the Device and the page
-npm run dev:web                            # terminal 2: the page
-```
+**Then, once:** create the Rector's login with `npm run rector:create -- you@example.com` (it asks for a password), and check everything with `npm test`.
 
 With the settings in `.env.example`, every email goes to [Mailpit](https://github.com/axllent/mailpit) at http://localhost:8025 and none reaches a real inbox. To send real email, put the Gmail settings into `.env`, check them with `npm run email:test -- you@example.com`, and add the Report Recipients on the Settings page.
 

@@ -1,6 +1,6 @@
 # DESIGN: EVLOS
 
-> **DRAFT.** The rules are settled. The decisions and the boundary are the plan; each `file:line` and each "before / after" is filled in only from real code and real refactors. Do not invent them. Terms come from `UBIQUITOUS_LANGUAGE.md`.
+> **Status.** Checked against the code on 2026-11-14. The before and after of each decision below come from this repository's own history; the commits are named, so each can be read with `git show <commit>`. Terms come from `UBIQUITOUS_LANGUAGE.md`.
 
 ## Five rules the product enforces
 1. A Punch counts only between 05:30 and 18:00 IST, both included (the Pooja Window).
@@ -9,17 +9,17 @@
 4. A Student who was in the hostel for the whole Pooja Window and has no Punch is only Needs Review. He becomes Absent when the Rector Finalizes.
 5. A Notification goes to a Student only after Finalize, and at most once per Student per Day.
 
-## Three design decisions (planned; confirm against code)
+## Three design decisions
 | # | Decision | Principle | `file:line` | Before | Why changed |
 |---|----------|-----------|-------------|--------|-------------|
-| D1 | Rules are pure functions that receive a `Clock` instead of reading the system time | Dependency inversion | `packages/core/src/clock.ts:5` | TBD | Tests must be able to say "it is 23:30 IST" without waiting; the server runs in UTC. |
-| D2 | Sending email is a `Notifier` port; delivery goes through an outbox with a unique key | Dependency inversion, single responsibility | `apps/api/src/ports/notifier.ts:20`; outbox key: `apps/api/src/db/schema.ts:106` | TBD | Retries must never send a second Notification; tests use a fake notifier. |
-| D3 | Pooja Status is computed from stored facts (Punches, Leaves) and written only at Finalize | Single source of truth | `packages/core/src/pooja-status.ts:33` | TBD | A stored status can go stale when a Leave or Punch arrives late. |
+| D1 | An email carries a list of files, kept in a table of their own | Open for extension, closed for change: one more file needs no new column and no change to the `Notifier` port | `apps/api/src/ports/notifier.ts:3` (a file: name and bytes) and `:16` (`attachments: Attachment[]`); the table `apps/api/src/db/schema.ts:115`; old rows moved by `apps/api/migrations/0008_move_outbox_attachments.sql:11` | Commit `eea6532` (4 Nov): `Email.attachment: Attachment \| null` with the content as text (`notifier.ts:4` and `:11` in that commit), and two text columns `attachment_name` and `attachment` in `outbox_emails` (`schema.ts:96` and `:97` in that commit) | An Excel file is binary and does not fit a text column, and a Report email needed two files (Excel and CSV at first). Commit `8fd5b2d` (5 Nov). |
+| D2 | The CSV and the Excel Report are written from one shared table | Single responsibility, and one source of truth | `apps/api/src/adapters/report/report-table.ts:38` (`reportTable`), used by `report-csv.ts:22` and `report-xlsx.ts:28` | Commit `16612e7` (4 Nov): `report-csv.ts` itself held the status text (`STATUS_TEXT`, line 13), the sort by room then name (line 32) and the heading and rows (from line 37) | Commit `590194d` (5 Nov) added the Excel Report. Written again for Excel, the same logic would have two copies that could drift apart. Now the cells are decided in one place and each format only writes them, so both files always hold the same cells. |
+| D3 | Request limits count each visitor's own address, and every page route is limited before the login check | A boundary: trust only what the edge proxy (Caddy) forwards, and refuse a flood before any other work | `apps/api/src/adapters/http/auth-routes.ts:88` (a limit on every page route, 600 a minute, set at `:42`) and `:92` (the login check, after it); `apps/api/src/index.ts:65` and `:97` (`TRUST_PROXY`); `apps/api/src/adapters/http/public-routes.ts:16` (1200 a minute) | Before commit `9800964` (8 Nov): `rateLimit` with `global: false` (`auth-routes.ts:84`), so only the login routes were limited and the login check ran first (`:86`); the Public Live View allowed 60 requests a minute per address (`public-routes.ts:14`) | Behind Caddy every visitor shares Caddy's address, and every Student on the hostel Wi-Fi shares one internet address, so 60 a minute would block the page once about 30 Students watched, and a flood of requests that were not logged in was not limited at all. Now `TRUST_PROXY=true` only behind Caddy, every page route is limited before the login check, and the Public Live View allows 1200. |
 
-Replace a row if the real refactors turn out different. A decision counts only when its before and after really happened in this repo's history.
+The `Clock` (`packages/core/src/clock.ts:5`) is the principle behind the boundary below, not one of the three: it was written once and never changed, so this repository holds no earlier version to compare with.
 
 ## One boundary
-The Device adapter (`apps/api/src/adapters/device/`, parser at `parse-attlog.ts:37`). It is where the fingerprint terminal's push protocol, serial numbers and timezone-less timestamps stop. Inside the boundary, the core sees only a Punch with a Student ID and an IST time. This protects the core from the Device vendor: changing the Device, its firmware or its protocol touches the adapter only. A second, smaller boundary is the email provider behind `Notifier`.
+The Device adapter (`apps/api/src/adapters/device/`, parser at `parse-attlog.ts:37`). It is where the fingerprint terminal's push protocol, serial numbers and timezone-less timestamps stop. Inside the boundary, the core sees only a Punch with a Student ID and an IST time. This protects the core from the Device vendor: changing the Device, its firmware or its protocol touches the adapter only. A second, smaller boundary is the email provider behind `Notifier`. The core also never reads the system time: it receives a `Clock` (`packages/core/src/clock.ts:5`), so the server's UTC clock and the Device's IST timestamps never mix.
 
 ## Known limitations
 - Whoever can read the Rector's login inbox can reset the password through "Forgot password?". The login email must be the Rector's own, protected inbox. A reset link is sent once, at the moment it is asked for, and is not retried; if it does not arrive, the Rector asks again.

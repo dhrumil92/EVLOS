@@ -1,6 +1,6 @@
 # TESTING: EVLOS
 
-> **DRAFT.** The five rules are tested as pure functions in `packages/core`. Fill each row only from real tests that exist in the repo. Check the format against the course project page before submission.
+> **Status.** Checked against the code on 2026-11-14. The five rules are tested as pure functions in `packages/core`, and each row below cites tests that exist. The layout follows the course project page: the rule table, how many rules are tested, and one weak test.
 
 ## Rules and their tests
 | Rule | Test `file:line` | If untested — what stops you |
@@ -14,7 +14,10 @@
 Rules tested: 5 of 5 as pure functions, and the database keys behind rules 2 and 5 against PostgreSQL, including that the outbox sender never takes an email twice.
 
 ## Weak test
-None yet. When found: the test, why it would still pass if the rule were broken, and what fixes it.
+**`apps/web/src/App.test.tsx:275`, "opens the Leaves page".** It clicks the Leaves button and checks only that a heading named "Leaves" exists (`:281`).
+- **Why it is weak:** it would still pass if the Leaves page showed nothing but its heading, or broke right after it. It also does not check that the Live view has gone, as the Review test just above it does (`:272`). The `.toBeTruthy()` adds nothing, because `getByRole` already throws when nothing matches.
+- **What it covers:** moving between pages, not one of the five rules, so no rule is left unproven by it.
+- **What would fix it:** also check the two book tabs (the Going-to-Home Book and the Back-from-Home Book) and that "No Punches yet" has gone. It is left as it is so that the weakness stays on record.
 
 ## Checks on the deployed server
 Not part of `npm test`: done by hand on the Google Cloud VM on 9 Nov 2026, with the commands in `docs/DEPLOY.md`.
