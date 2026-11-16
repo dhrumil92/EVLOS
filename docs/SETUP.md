@@ -218,6 +218,7 @@ Real emails go to Students only after the hostel agrees in writing. Until then, 
   npm run students:load -- students.csv           # checks every row, saves nothing
   npm run students:load -- students.csv --save    # saves all Students, or none
   ```
+  The column titles must be `Student ID`, `Name`, `Room` and `Email` (`Phone` is optional), in any order; other columns are ignored. A Student ID already in the database is refused, so a check against your own database can flag Students that the real one does not have.
   Delete the file afterwards: it holds personal data. Never commit it.
 
 ## 11. Connect the fingerprint Device

@@ -20,10 +20,12 @@ Rules tested: 5 of 5 as pure functions, and the database keys behind rules 2 and
 - **What would fix it:** also check the two book tabs (the Going-to-Home Book and the Back-from-Home Book) and that "No Punches yet" has gone. It is left as it is so that the weakness stays on record.
 
 ## Checks on the deployed server
-Not part of `npm test`: done by hand on the Google Cloud VM on 9 Nov 2026, with the commands in `docs/DEPLOY.md`.
+Not part of `npm test`: done by hand on the Google Cloud VM on 9 and 16 Nov 2026, with the commands in `docs/DEPLOY.md`.
 - **The Device endpoint over the internet** (section 6): the registered Device Serial gets the Device options, an unknown one gets `403 Forbidden`, and an uploaded Punch at 06:00 IST is stored once as `00:30 UTC`. The test Punch was then deleted.
 - **The nightly backup** (section 12): with a wrong container the script stops with `backup FAILED` and leaves no file; five runs keeping 3 leave exactly 3 files; a backup restored into a scratch database has the same number of Students, Punches and Leaves as the live one. The same failure, empty-dump and pruning cases were first run against a fake `docker` on the author's PC.
 - **A VM restart** (section 9): every container came back by itself.
+- **The Device at the VM** (section 6, 16 Nov): a real Punch from the author's Device appeared on the Rector's live view at once.
+- **The first load of the real Students** (section 7, 16 Nov): the check on the VM listed 5 Student IDs that already existed from testing and saved nothing; after those 5 rows were removed, the other 349 Students were saved in one go, and the database then held 355 Students (the 354 on the list and one test record).
 
 ## How to run the tests
 1,157 tests in 110 files (8 Nov 2026). After the one-time setup in `docs/SETUP.md` (PostgreSQL role, the two databases, `.env`):

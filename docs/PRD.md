@@ -2,7 +2,7 @@
 
 Technology choices are not listed here. This document says what the product must do; the stack is in `docs/ARCHITECTURE.md` (section Tech stack) and the rules for AI agents are in `AGENTS.md`.
 
-Status: written 2026-10-28, updated to match the code and the deployment on 2026-11-09. Vocabulary follows `UBIQUITOUS_LANGUAGE.md`. Requirement IDs (FR-n, NFR-n) are stable so tests and `TESTING.md` can cite them. This document also serves as the project's requirements specification; no separate SRS is kept.
+Status: written 2026-10-28, updated to match the code and the deployment on 2026-11-16. Vocabulary follows `UBIQUITOUS_LANGUAGE.md`. Requirement IDs (FR-n, NFR-n) are stable so tests and `TESTING.md` can cite them. This document also serves as the project's requirements specification; no separate SRS is kept.
 
 ## 1. Problem
 Students must attend Pooja during the Pooja Window (05:30 to 18:00 IST). Today the Rector walks every room at 22:00, writes the result on paper, then retypes it into a local Excel file. Leaves are recorded on paper (a Leave Note plus two reception books) and copied by hand. The existing biometric software is paid and run by a vendor, and its records do not always match the Device. The Rector's work is slow and error-prone, and Students are not told when they miss Pooja. The hostel has 360 Students.
@@ -55,7 +55,7 @@ Acceptance criteria:
 - Given a matching file, when uploaded, then the Rector sees a preview (new Students, rows with errors and the reason) and confirms before anything is saved.
 - Given a row with a duplicate Student ID or a missing email, then that row is rejected with a reason and the others still import.
 
-**First load of existing Students.** The Rector provides a list of Student IDs with names (open question 1), with room and email for each Student. The developer saves it from Excel as "CSV UTF-8" with the columns of `sample-roster.csv` and loads the 360 Students with a one-time command (`npm run students:load`), run on the developer's machine or server, not part of the Rector's screens. The command first checks every row the same way as the form and reports problems by line, without personal data; with `--save` it adds all Students in one transaction, or none if any row has a problem. A Student ID already used is refused. The file is deleted afterwards, since it holds personal data.
+**First load of existing Students.** The Rector provides a list of Student IDs with names (open question 1), with room and email for each Student. The developer saves it from Excel as "CSV UTF-8" with the columns of `sample-roster.csv` and loads the Students on the list (354 on 16 Nov 2026) with a one-time command (`npm run students:load`), run on the developer's machine or server, not part of the Rector's screens. The command first checks every row the same way as the form and reports problems by line, without personal data; with `--save` it adds all Students in one transaction, or none if any row has a problem. A Student ID already used is refused. The file is deleted afterwards, since it holds personal data. The column titles must be `Student ID`, `Name`, `Room` and `Email` (`Phone` is optional). The first load was done on the VM on 16 Nov 2026 (`docs/DEPLOY.md` section 7).
 
 **FR-2 Receive Punches.** The system accepts uploads only from a registered Device and stores each Punch once. Today exactly one Device, the Pooja Device, is registered. A Device added later for another place (pathshala, mess, gym, library) is registered with its own purpose, and its Punches never count toward Pooja Status.
 - Given a Punch for a known Student ID from a registered Device, when it arrives, then it is stored with its time converted to IST.
@@ -165,12 +165,12 @@ The Record button counts only the ticked lines that have a time. A refused line 
 - A3. All Students must punch. The Rector registers each Student's fingerprint on the Device by hand, and a new Student always gets a new Student ID; IDs are never reused. The system never stores or removes fingerprints.
 - A4. A Leave that overlaps any part of the Pooja Window gives Not Applicable if there is no Punch. Known limitation: a short Leave late in the window also gives "-". The Rector accepts this.
 - A5. The Student ID is the only identifier. The Rector's Excel has none (its "serial number" is a row number).
-- A6. The Device will be mounted in a Wi-Fi zone with a power plug.
+- A6. The Device will be mounted in a Wi-Fi zone with a power plug. It was mounted at the Pooja location by 16 Nov 2026.
 
 ## 8. Risks
 | Risk | Response |
 |------|----------|
-| The Rector's list for the first load has errors (wrong Student ID, room or email) | `npm run students:load` checks every row like the form and saves nothing while any row has a problem; each reported line is checked with the Rector. |
+| The Rector's list for the first load has errors (wrong Student ID, room or email) | `npm run students:load` checks every row like the form and saves nothing while any row has a problem; each reported line is checked with the Rector. On 16 Nov the checks found 3 repeated Student IDs in the Rector's file, which the Rector corrected before anything was saved. |
 | The 1 GB free VM runs short of memory | EVLOS has its own Google Cloud account and VM, 2 GB of swap and a memory limit on every container; about 470 MB stays free. |
 | Deployment starts late and leaves little pilot time | Built locally first; deployed on 9 Nov, a week before the 16 Nov target. |
 | The VM's disk is lost | Nightly backups (the newest 90 on the VM) with a tested restore, and every night's file also copied to Google Drive, where none is deleted. |
@@ -184,7 +184,7 @@ The Record button counts only the ticked lines that have a time. A refused line 
 - A live URL works; `README.md` runs locally in five commands or fewer.
 
 ## 10. Open questions
-1. Answered 2026-11-03: the Device holds only Student IDs and fingerprints, no names. The first load therefore cannot match the Device's list to the Excel by name, as the First load paragraph in FR-1 first assumed (it now describes the CSV load). Instead, the Rector holds a list of Student IDs with names and will provide it. Until then, development uses test Students enrolled by the author and friends, who have agreed to this.
+1. Answered 2026-11-03: the Device holds only Student IDs and fingerprints, no names. The first load therefore cannot match the Device's list to the Excel by name, as the First load paragraph in FR-1 first assumed (it now describes the CSV load). Instead, the Rector holds a list of Student IDs with names and will provide it. Until then, development uses test Students enrolled by the author and friends, who have agreed to this. Answered 2026-11-16: the Rector shared the list (354 Students, with name, room and email); it was loaded on the VM that day.
 2. Answered 2026-11-04: Gmail, through an app password (SMTP `smtp.gmail.com`, port 587), sent from the author's Gmail address. Gmail allows about 500 emails a day, which covers 360 Students. Tested on 4 Nov with real emails to the author and friends who agreed (Review Reminder, Notifications, Daily Report). Another SMTP provider can replace it by changing `.env` only.
 3. Has the Rector agreed in writing to emails going to Students?
 4. Should the Rector be able to unlock (reopen) a Finalized Day to correct a mistake? Set aside on 2026-10-30; until decided, a Finalized Day cannot be changed.

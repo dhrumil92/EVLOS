@@ -235,7 +235,7 @@ Every rule was written test first. CI runs lint, typecheck, the format check and
 | 0 to 4 | Documents, CI, the five rules, the Device, live view, Students, Leaves, Review and Finalize | Done 2 to 3 Nov 2026 |
 | 5 | Emails, Reports, Settings, password change and reset | Done 5 Nov 2026 |
 | 5b | Every page in the Dawn design, Vidyalaya Presence, Public Live View, HTML emails | Done 8 Nov 2026 |
-| 6 | Deployment on Google Cloud over HTTPS, nightly backup, pilot with the Rector | Deployed 9 Nov 2026; pilot to 25 Nov 2026 |
+| 6 | Deployment on Google Cloud over HTTPS, nightly backup, pilot with the Rector | Deployed 9 Nov 2026. The Device is mounted at the Pooja location and the Rector's list of 354 Students was loaded on 16 Nov 2026. The pilot runs to 25 Nov 2026 |
 | 7 | Documents complete and repository frozen (`project-final`) | 20 to 25 Nov 2026 |
 
 The schedule, exit checks and cut order are in [`docs/PHASES.md`](docs/PHASES.md).

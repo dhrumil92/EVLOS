@@ -161,6 +161,8 @@ The first adds a login for another Rector. The second sets a new password for a 
 2. On the Device, set the Cloud server (ADMS) address to `34.55.12.141` and the port to `8081`. The Device needs internet access now, because the server is no longer on the hostel network. A hostel router that blocks outgoing connections to port 8081 would stop it.
 3. Within a minute the Rector's page shows the Device as seen (Last Seen).
 
+**Done on 16 Nov:** the author's Device was set to `34.55.12.141` and port `8081`, a real Punch appeared on the Rector's live view at once, and the Device was then mounted at the Pooja location.
+
 **Testing without the Device** (run on a PC, in PowerShell; it checks the firewall, the port and the registration)
 
 ```
@@ -178,7 +180,7 @@ docker compose exec postgres psql -U evlos -d evlos -c "UPDATE devices SET last_
 
 ## 7. The Students
 
-The container has no CSV file on purpose (`.dockerignore` blocks `*.csv`), so pass the Rector's file in from the host. Not yet tried on the VM: check first without `--save`.
+The container has no CSV file on purpose (`.dockerignore` blocks `*.csv`), so pass the Rector's file in from the host. Check first without `--save`, then save.
 
 ```
 chmod 644 ~/roster.csv
@@ -188,6 +190,13 @@ rm ~/roster.csv
 ```
 
 Real Student data never goes into the repository, and real emails to Students start only after the Rector agrees in writing.
+
+**What the Rector's file needed (16 Nov).**
+- The loader reads columns by their title, in any order, and ignores the others. The titles must be `Student ID`, `Name`, `Room` and `Email` (`Phone` is optional). The Rector's file had `Device Enrollment ID`, `FULL NAME`, `Room NO.`, `Student Email Address` and `SR.`, so a copy was made with the titles renamed and `SR.` removed.
+- The first checks found 3 repeated Student IDs, which the Rector corrected. A Student ID is used once and never reused, so a repeat stops the whole load.
+- The save is all or nothing, and an ID already in the database is refused. The 5 Students already added for testing under their real IDs were therefore removed from the file, and the other 349 were saved. Check the file on the PC first (`npm run students:load -- roster.csv`, never with `--save`), but the check that counts is the one on the VM, because the PC's database holds other test Students.
+- Students are Active from the Day they are loaded, with no Punch for that Day. Load them before the Pooja Window opens, or leave that Day unfinalized: finalizing it would make every Student with no Punch Absent.
+- Afterwards delete the CSV on the VM and on the PC, and Deactivate any test Student who is not on the list.
 
 ## 8. Updating the VM
 
@@ -253,7 +262,7 @@ Snapshots are off to stay free, so this is the only copy of the data outside the
 
 **How.** `deploy/backup.sh` runs `pg_dump` inside the PostgreSQL container, checks that the file is not empty and that `pg_restore` can read it, and only then names it `~/evlos-backups/evlos-<IST date>_<time>.dump`. It then keeps the newest 90 files and removes older ones. A failed run stops before anything is removed. No password is needed: `pg_dump` runs inside the container. The files are not encrypted, so anyone who has one can read every Student's data: keep them private, never commit or email them.
 
-**Disk.** A file was 32 KB on 9 Nov (test data only) and stays a few MB at most with 360 Students, so 90 files fit easily on the 30 GB disk.
+**Disk.** A file was 32 KB on 9 Nov (test data only) and stays a few MB at most with the 354 Students of the Rector's list, so 90 files fit easily on the 30 GB disk.
 
 **Done on 9 Nov:** all four checks below passed, a copy was downloaded to the author's PC, and the cron line was installed.
 
@@ -416,5 +425,6 @@ Everything after that backup is lost: at most about a day.
 
 ## 13. Not done yet
 
-- The Device at the Pooja location, with real Punches.
-- The Rector's real Students.
+- The first real Days: the Rector reviews and Finalizes, and the Punches from the mounted Device are checked against the right Students.
+- The Rector's written agreement for real emails to Students. Until it is kept, Send Notifications is not used.
+- The user list and the feedback log for the pilot (`docs/PILOT_TEMPLATE.md`).
