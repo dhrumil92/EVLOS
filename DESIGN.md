@@ -41,6 +41,6 @@ The Device adapter (`apps/api/src/adapters/device/`, parser at `parse-attlog.ts:
 - `npm audit` reports 14 moderate findings (2026-11-08), all in development tools (esbuild through the dev tooling, minimatch through ESLint) that never run on the server; the server's own packages have none. Fixing them needs major upgrades of those tools, left for Phase 7.
 
 ## AI use
-- **Tools:** ChatGPT for the first brainstorming (hostel workflow, Device setup, first diagnostic server); Claude on the web (claude.ai) to continue the brainstorming, analyse the requirements and draft the documents; Claude Code to build the whole project under `AGENTS.md`. No other coding tool was used.
+- **Tools:** ChatGPT for the first brainstorming (hostel workflow, Device setup, first diagnostic server); Claude on the web (claude.ai) to continue the brainstorming, analyse the requirements and draft the documents; Claude Code to build the whole project under `AGENTS.md`; Google Stitch to try Live view layouts; ChatGPT and Google Gemini during the pilot, to get the Device to read a pen drive. No other coding tool was used.
 - **Rejected suggestions:** every one is logged in `docs/AI_LOG.md`. One example: Claude suggested a hint that tells the Rector when an Away Student punches ("he seems to be back"). The author rejected it because recording Returns is the Rector's core duty, and the assumption is documented instead.
 - **Rule for every change:** the author reads the diff and can explain each file before merging.

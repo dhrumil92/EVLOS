@@ -163,6 +163,17 @@ The first adds a login for another Rector. The second sets a new password for a 
 
 **Done on 16 Nov:** the author's Device was set to `34.55.12.141` and port `8081`, a real Punch appeared on the Rector's live view at once, and the Device was then mounted at the Pooja location.
 
+**Copying the users onto the Pooja Device (17 to 20 Nov).** A finger is recognised only by a Device that holds that user. The hostel enrols Students on its other Devices, so the Pooja Device did not know most of them. EVLOS never stores fingerprints, so the users are copied between Devices by USB, never through EVLOS:
+1. On the pen drive (FAT32), make an empty folder named `md5`. Without it the Device did not offer its USB menu (its `log.txt` said `/mnt/removable/md5 not found`).
+2. On the mess Device: USB Manager, Download, User Data.
+3. On the Pooja Device: USB Manager, Upload, User Data. The users there are replaced; the Device's own settings, including the server address, stay.
+4. Punch with a few Students and check that the live view shows the right names (the Device user ID is the Student ID).
+5. Wipe the pen drive: the files hold fingerprint templates. Never put them in this repository or a chatbot.
+
+Pointing the Pooja Device at the hostel's own Device software (easyWDMS on the hostel network) for a while did not copy the users, so the USB copy is the way for now. A Student enrolled later must be copied again the same way.
+
+**When the Device loses the server.** The Device keeps every Punch and uploads it when it is back, so nothing is lost (checked on 20 Nov). It showed Wi-Fi "connected" with no server, and after a restart "searching for IP"; both times the hostel Wi-Fi itself was down. If it keeps happening while other devices are online, ask the person in charge of the hostel network to reserve an address for the Device on the router (by its MAC address), and keep DHCP on in the Device. Never pick a fixed address yourself: one already in use stops both devices.
+
 **Testing without the Device** (run on a PC, in PowerShell; it checks the firewall, the port and the registration)
 
 ```
@@ -425,6 +436,8 @@ Everything after that backup is lost: at most about a day.
 
 ## 13. Not done yet
 
-- The first real Days: the Rector reviews and Finalizes, and the Punches from the mounted Device are checked against the right Students.
-- The Rector's written agreement for real emails to Students. Until it is kept, Send Notifications is not used.
-- The user list and the feedback log for the pilot (`docs/PILOT_TEMPLATE.md`).
+- The first real Day Finalized. The Punches are checked against the right Students (20 Nov), but the Rector still keeps Leaves on paper, so the Days after 16 Nov stay on Needs Review. Record the Students who are at home as Leaves first, then Finalize.
+- The Rector's written agreement for real emails to Students. Until it is kept, Send Notifications is not used, not even for 16 Nov, which was Finalized only as a demo.
+- Optional: an address reserved for the Device on the hostel router, if it keeps losing the server once the hostel Wi-Fi is fixed (section 6).
+
+The user list and the feedback log for the pilot are kept privately, outside the repository (`docs/PILOT_TEMPLATE.md`).

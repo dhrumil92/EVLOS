@@ -11,6 +11,7 @@ The raw ChatGPT export is not committed: it contains device addresses, serial nu
 | Claude (claude.ai, on the web) | 26 Oct 2026 onward | Continuing the brainstorming, reading the course brief, requirements analysis, rules, the documents, tech stack discussion. |
 | Claude Code | from Phase 1 (31 Oct 2026) | Building the whole project under `AGENTS.md`: code, tests, the page designs and keeping the documents up to date. No other coding tool was used. |
 | Google Stitch | 5 Nov 2026 | Trying Live view layouts from short prompts. |
+| ChatGPT and Google Gemini | 18 to 20 Nov 2026 | Getting the Device to read the pen drive during the pilot. |
 
 ## Rejected or changed suggestions
 | # | Date | Tool | Suggestion | Decision | Reason |
@@ -62,12 +63,17 @@ The raw ChatGPT export is not committed: it contains device addresses, serial nu
 | 45 | 14 Nov | Claude | A `dev:all` script that starts the server and the page with one command, so the README quick start fits five commands. | **Rejected** | The author found the current setup fine and wanted no code changes, only documents. The quick start lists five commands and then names the page's own command, `npm run dev:web`. |
 | 46 | 14 Nov | Claude | Take the "before" of each design decision in `DESIGN.md` from this repository's own history, and drop the Clock as a decision because it has no earlier version. | **Changed** | The three planned decisions (Clock, outbox key, Pooja Status) had no real before in the history, so they were replaced by three that do: outbox attachments (`eea6532` to `8fd5b2d`), the shared Report table (`16612e7` to `590194d`) and the request limits behind Caddy (before `9800964`). The author chose them over inventing a before. |
 | 47 | 16 Nov | Claude | Remove the 5 Students who already exist from the roster file with a PowerShell command that filters by Student ID, leaving the original file untouched. | **Changed** | The author deleted the five rows by hand in `roster.csv`. Claude then checked the file (349 rows, none of the five IDs left, no other row lost, no problems) before it was uploaded. |
+| 48 | 17 Nov | Claude | Steps for the author's plan: to get the Students' fingers recognised, point the Pooja Device at the hostel's own Device software (easyWDMS) for a while so it receives the users, then point it back. | **Changed** | The Device did not receive the users. The author copied them by USB from the mess Device instead and checked the Student IDs by name (`docs/DEPLOY.md` section 6). |
+| 49 | 18 to 20 Nov | ChatGPT | Upload the Device's `user.dat` file to the chat so it could be checked. | **Rejected** | The file holds the Students' enrolment data, and the USB files hold fingerprint templates. Neither goes to a chatbot or this repository; the pen drive was wiped. |
+| 50 | 20 Nov | Claude | Connect the Device by Ethernet so it no longer depends on the Wi-Fi. | **Rejected** | The only cable there is shared with the reception PC, and the author did not want a cable behind the Device. The Device keeps its Punches during an outage, and the outages came from the hostel Wi-Fi itself. |
+| 51 | 20 Nov | Claude | Ask for a fixed address for the Device on the hostel router. | **Changed** | Postponed: the whole office had lost Wi-Fi and a technician was fixing it, which no address setting would solve. It stays an option in `docs/DEPLOY.md` section 13 if the outages go on. |
 
 ## Accepted after discussion (for context)
 | Date | Tool | Suggestion | Note |
 |------|------|------------|------|
 | 19 Oct | ChatGPT | A missing Punch is never Absent by itself. | Became rule 4. |
 | 26 Oct | ChatGPT | Use a mobile hotspot for first Device tests. | Avoided touching the hostel network. |
+| 20 Nov | ChatGPT | Make an empty `md5` folder on the pen drive, as the Device's `log.txt` asked for it. | Worked: the Device then showed its USB menu and the users were copied. |
 | 27 Oct | Claude | Use PostgreSQL as the source of truth, and the author's GCP VM for hosting because the Device only speaks plain HTTP. | The author already runs PostgreSQL on the VM and chose to deploy everything there. |
 | 9 Nov | Claude | Build the Docker images on the VM for the first deployment, and move to GitHub Actions only if a build runs out of memory. | Accepted. With 2 GB of swap both images built on the e2-micro. |
 | 9 Nov | Claude | Keep the backups on the VM first and add Google Drive once the nightly run works, before the real Students are loaded. | Accepted by the author. |
