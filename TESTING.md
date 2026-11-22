@@ -1,6 +1,6 @@
 # TESTING: EVLOS
 
-> **Status.** Checked against the code on 2026-11-14. The five rules are tested as pure functions in `packages/core`, and each row below cites tests that exist. The layout follows the course project page: the rule table, how many rules are tested, and one weak test.
+> **Status.** Checked against the code on 2026-11-22. The five rules are tested as pure functions in `packages/core`, and each row below cites tests that exist. The layout follows the course project page: the rule table, how many rules are tested, and one weak test.
 
 ## Rules and their tests
 | Rule | Test `file:line` | If untested — what stops you |
@@ -30,7 +30,7 @@ Not part of `npm test`: done by hand on the Google Cloud VM and the Device on 9,
 - **Punches kept through an outage** (section 6, 20 Nov): Punches made while the Device had lost the server reached EVLOS once it was back, each once and at the time it was made.
 
 ## How to run the tests
-1,157 tests in 110 files (8 Nov 2026). After the one-time setup in `docs/SETUP.md` (PostgreSQL role, the two databases, `.env`):
+1,157 tests in 110 files, all passing (22 Nov 2026). After the one-time setup in `docs/SETUP.md` (PostgreSQL role, the two databases, `.env`):
 
 ```bash
 npm run db:setup                                    # bring evlos_test up to the latest migration

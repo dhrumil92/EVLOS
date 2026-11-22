@@ -1,6 +1,6 @@
 # DESIGN: EVLOS
 
-> **Status.** Checked against the code on 2026-11-14. The before and after of each decision below come from this repository's own history; the commits are named, so each can be read with `git show <commit>`. Terms come from `UBIQUITOUS_LANGUAGE.md`.
+> **Status.** Checked against the code on 2026-11-22. The before and after of each decision below come from this repository's own history; the commits are named, so each can be read with `git show <commit>`. Terms come from `UBIQUITOUS_LANGUAGE.md`.
 
 ## Five rules the product enforces
 1. A Punch counts only between 05:30 and 18:00 IST, both included (the Pooja Window).

@@ -1,6 +1,6 @@
 # Ubiquitous Language: EVLOS (Hostel Pooja Attendance)
 
-> **Status.** The "Named in code at" column points at real code, every line checked on 2026-11-14. Docs that do not match the code are graded as absent. Times are written `HH:MM IST` (24-hour).
+> **Status.** The "Named in code at" column points at real code, every line checked on 2026-11-22. Docs that do not match the code are graded as absent. Times are written `HH:MM IST` (24-hour).
 
 ## Terms
 

@@ -208,7 +208,7 @@ Every setting is an environment variable read from `.env`, and `.env.example` ex
 npm test
 ```
 
-**1,157 tests in 110 files** (8 Nov 2026):
+**1,157 tests in 110 files**, all passing (22 Nov 2026):
 
 - the five rules as pure functions, including the IST edge cases at the Pooja Window's limits;
 - the use cases with in-memory fakes;
