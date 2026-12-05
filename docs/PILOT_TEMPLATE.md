@@ -50,11 +50,12 @@ EVLOS sends real emails to Students only after the Rector agrees in writing (`do
 
 ## 5. Summary for the viva (anonymised, filled in after the pilot)
 
-- Pilot dates: ________ to ________
-- People using EVLOS: ____ in total (Rector: __, Report Recipients: __, Testers: __, Students: __)
-- Days finalized for real: ____
-- Punches received from the Device: ____
-- Feedback items: ____ in total, ____ led to a change, ____ still open
-- The three things people liked: ________
-- The three things people asked to change, and what was done: ________
-- What I would do next: ________
+- Pilot dates: 16 Nov 2026 to 5 Dec 2026
+- People using EVLOS: 15 listed (Rector: 1, Report Recipients: 3, Testers: 2, Students: 9), plus every Student who punches on the Device (42 to 74 Present per Day on the Reports page, 17 to 24 Nov)
+- Days finalized for real: 1 (a real Day was Finalized after all Leaves were entered; 16 Nov was Finalized only as a demo, with no Notifications sent)
+- Punches received from the Device: at least 463 Student-Days with a Punch on 8 Days (17 to 24 Nov: 42, 48, 54, 58, 59, 56, 74, 72); 3 on the demo Day 16 Nov
+- Leaves entered during the pilot: 47
+- Feedback items: 19 in total, 0 led to a code change during the feature freeze, 1 answered by explaining what already exists, 1 partly declined, 1 praise, 16 open
+- The three things people liked: the daily email to each Student (1 praise recorded); two more were not separately recorded
+- The three things people asked to change, and what was done: more locations (mess, gym, Pathshala, library — open, after the exams); better Reports (PDF, summary, heatmap, search — open, during feature freeze); access for Students and parents (open, declined the phone-number password idea)
+- What I would do next: Finalize each real Day as it is used; keep Send Notifications off until the Rector's written agreement is kept; enter remaining Leaves; review the Docs after the end-sem exam

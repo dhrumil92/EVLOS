@@ -235,8 +235,8 @@ Every rule was written test first. CI runs lint, typecheck, the format check and
 | 0 to 4 | Documents, CI, the five rules, the Device, live view, Students, Leaves, Review and Finalize | Done 2 to 3 Nov 2026 |
 | 5 | Emails, Reports, Settings, password change and reset | Done 5 Nov 2026 |
 | 5b | Every page in the Dawn design, Vidyalaya Presence, Public Live View, HTML emails | Done 8 Nov 2026 |
-| 6 | Deployment on Google Cloud over HTTPS, nightly backup, pilot with the Rector | Deployed 9 Nov 2026. The Device is mounted at the Pooja location and the Rector's list of 354 Students was loaded on 16 Nov 2026. Real Punches every Day from 17 Nov; the Rector watches them and reads the Daily Report, and a private user list and feedback log are kept. Leaves are still on paper, so no real Day is Finalized yet. The pilot runs to 25 Nov 2026 |
-| 7 | Documents complete and repository frozen (`project-final`) | 20 to 25 Nov 2026 |
+| 6 | Deployment on Google Cloud over HTTPS, nightly backup, pilot with the Rector | Deployed 9 Nov 2026. The Device is mounted at the Pooja location and the Rector's list of 354 Students was loaded on 16 Nov 2026. Real Punches every Day from 17 Nov (42 to 74 Students Present on the Reports page). The Rector enters Leaves and has Finalized one real Day; the anonymised pilot summary is kept in docs/PILOT_TEMPLATE.md section 5. Send Notifications is not used until the Rector's written agreement is kept. |
+| 7 | Documents complete and repository frozen (`project-final`) | Done 5 Dec 2026; tag `project-final` to be pushed |
 
 The schedule, exit checks and cut order are in [`docs/PHASES.md`](docs/PHASES.md).
 
